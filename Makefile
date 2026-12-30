@@ -2,8 +2,11 @@ CXX = g++
 CXXFLAGS = -Wall -pedantic -std=c++11
 LDFLAGS =
 
-PROG = testcmp.exe
-OBJ = testcmp.o mycomplex.o
+BIN_DIR = bin
+OBJ_DIR = bin/obj
+
+PROG = $(BIN_DIR)/testcmp.exe
+OBJ = $(OBJ_DIR)/testcmp.o $(OBJ_DIR)/mycomplex.o
 
 .PHONY: all clean
 
@@ -12,11 +15,15 @@ all: $(PROG)
 $(PROG): $(OBJ)
 	$(CXX) $(LDFLAGS) -o $(PROG) $(OBJ)
 
-testcmp.o: testcmp.cpp mycomplex.h
-	$(CXX) $(CXXFLAGS) -c testcmp.cpp
+$(OBJ_DIR)/testcmp.o: testcmp.cpp mycomplex.h | $(OBJ_DIR)
+	$(CXX) $(CXXFLAGS) -c testcmp.cpp -o $@
 
-mycomplex.o: mycomplex.cpp mycomplex.h
-	$(CXX) $(CXXFLAGS) -c mycomplex.cpp
+$(OBJ_DIR)/mycomplex.o: mycomplex.cpp mycomplex.h | $(OBJ_DIR)
+	$(CXX) $(CXXFLAGS) -c mycomplex.cpp -o $@
+
+$(OBJ_DIR):
+	mkdir $(OBJ_DIR)
 
 clean:
-	del /Q *.o testcmp.exe
+	del /Q bin\obj\*.o
+	del /Q bin\testcmp.exe
